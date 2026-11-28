@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf5e9">
+  <title>沙丘快跑 · Dune Dash</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23492831'/%3E%3Cpath d='M5 14h3v3h5v-3h3v-3h3V7h8v8h-6v4h3v2h-5v4h-3v-4h-4v3H9v-5H5z' fill='%23ffce80'/%3E%3Cpath d='M23 9h2v2h-2z' fill='%23492831'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="wordmark" aria-label="Dune Dash">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 14h3v3h5v-3h3v-3h3V7h8v8h-6v4h3v2h-5v4h-3v-4h-4v3H9v-5H5z" fill="currentColor"/><path d="M23 9h2v2h-2z" fill="#492831"/><path d="M14 15h7v2h-5v1h-3v-2h1z" fill="#e7794e"/></svg>
+        </span>
+        <span>DUNE<span class="wordmark-accent"> DASH</span></span>
+      </div>
+      <button class="pause-button" id="pause-button" type="button" aria-label="暂停" disabled>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5v10m6-10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="pause-label">暂停</span>
+      </button>
+    </header>
+
+    <section class="machine" aria-label="沙丘快跑游戏">
+      <div class="scoreboard">
+        <div class="route">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 20h22M6 17l5-6 7 9m-1-5 3-4 5 6M19 5h.02" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="6" r="2" fill="currentColor"/></svg>
+          <span>沙丘赛道</span>
+        </div>
+        <div class="scores">
+          <div class="score">
+            <span>当前分数</span>
+            <strong id="score">00000</strong>
+          </div>
+          <div class="score best">
+            <span>最高纪录</span>
+            <strong id="best-score">00000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="playfield">
+        <canvas id="game-canvas" width="1000" height="400" tabindex="0" aria-label="跑酷赛道" aria-describedby="game-controls">你的浏览器需要支持 Canvas 才能运行游戏。</canvas>
+        <div class="overlay" id="overlay">
+          <div class="game-card">
+            <span class="eyebrow">无尽跑酷</span>
+            <h1 id="overlay-title">沙丘快跑</h1>
+            <p id="overlay-text">跳过仙人掌，低头躲飞鸟。看看你能跑多远。</p>
+            <button class="start-button" id="start-button" type="button">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M5 3.5a.8.8 0 0 1 1.24-.67l8 5.5a.8.8 0 0 1 0 1.32l-8 5.5A.8.8 0 0 1 5 14.5z"/></svg>
+              <span id="start-label">开始游戏</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-panel" id="game-controls" aria-label="游戏操作">
+      <div class="keyboard-controls">
+        <div class="control"><kbd>空格</kbd><span class="key-divider">/</span><kbd aria-label="上方向键">↑</kbd><span>跳跃</span></div>
+        <div class="control"><kbd aria-label="下方向键">↓</kbd><span>低头</span></div>
+        <div class="control"><kbd>P</kbd><span>暂停</span></div>
+      </div>
+      <div class="touch-controls">
+        <button type="button" id="jump-button"><span aria-hidden="true">↑</span> 跳跃</button>
+        <button type="button" id="duck-button"><span aria-hidden="true">↓</span> 低头</button>
+      </div>
+      <span class="play-tip"><span class="tip-dot" aria-hidden="true"></span>跑得越远，速度越快</span>
+    </section>
+  </main>
+</body>
+</html>
